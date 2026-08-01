@@ -242,11 +242,34 @@
     }
   }
 
+  let wakeLock = null;
+
+  async function requestWakeLock() {
+    if (!("wakeLock" in navigator)) return;
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+    } catch {
+      wakeLock = null;
+    }
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock) {
+      wakeLock.release().catch(() => {});
+      wakeLock = null;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (running && document.visibilityState === "visible") requestWakeLock();
+  });
+
   function start() {
     if (running) return;
     running = true;
     els.startPause.textContent = "Пауза";
     timerId = setInterval(tick, 1000);
+    requestWakeLock();
   }
 
   function pause() {
@@ -256,6 +279,7 @@
       clearInterval(timerId);
       timerId = null;
     }
+    releaseWakeLock();
   }
 
   function toggleStartPause() {
