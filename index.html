@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Ring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>Focus Ring</h1>
+      <div class="header-actions">
+        <div class="streak" id="streak">
+          <span class="streak__flame">🔥</span>
+          <span id="streakCount">0</span>
+          <span class="streak__label">дней подряд</span>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Тема">🌙</button>
+        <button class="icon-btn" id="fullscreenBtn" title="На весь экран">⛶</button>
+        <button class="icon-btn" id="settingsBtn" title="Настройки">⚙</button>
+      </div>
+    </header>
+
+    <main class="timer-card" id="timerCard">
+      <div class="mode-switch" id="modeSwitch">
+        <button class="mode-btn is-active" data-mode="work">Фокус</button>
+        <button class="mode-btn" data-mode="short">Короткий отдых</button>
+        <button class="mode-btn" data-mode="long">Длинный отдых</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg viewBox="0 0 240 240" class="ring">
+          <circle class="ring__bg" cx="120" cy="120" r="108"></circle>
+          <circle class="ring__progress" id="ringProgress" cx="120" cy="120" r="108"></circle>
+        </svg>
+        <div class="ring__center">
+          <div class="time" id="timeDisplay">25:00</div>
+          <div class="active-task" id="activeTaskLabel">Без задачи</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn--ghost" id="resetBtn" title="Сбросить">↺</button>
+        <button class="btn btn--primary" id="startPauseBtn">Старт</button>
+        <button class="btn btn--ghost" id="skipBtn" title="Пропустить">⏭</button>
+      </div>
+
+      <div class="session-dots" id="sessionDots"></div>
+    </main>
+
+    <section class="tasks-card">
+      <div class="tasks-card__header">
+        <h2>Задачи</h2>
+        <span class="tasks-card__hint">клик — выбрать активную</span>
+      </div>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskInput" placeholder="Что нужно сделать?" autocomplete="off" maxlength="80">
+        <button type="submit" class="btn btn--small">Добавить</button>
+      </form>
+      <ul class="task-list" id="taskList"></ul>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal__header">
+        <h2 id="settingsTitle">Настройки</h2>
+        <button class="icon-btn" id="settingsCloseBtn" title="Закрыть">✕</button>
+      </div>
+      <form id="settingsForm" class="settings-form">
+        <label class="settings-field">
+          <span>Фокус, мин</span>
+          <input type="number" id="workMinutes" min="1" max="180" required>
+        </label>
+        <label class="settings-field">
+          <span>Короткий отдых, мин</span>
+          <input type="number" id="shortMinutes" min="1" max="60" required>
+        </label>
+        <label class="settings-field">
+          <span>Длинный отдых, мин</span>
+          <input type="number" id="longMinutes" min="1" max="120" required>
+        </label>
+        <button type="submit" class="btn btn--primary btn--full">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <audio id="chime" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
