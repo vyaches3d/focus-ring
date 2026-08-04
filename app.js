@@ -103,7 +103,7 @@
     updateRing();
     document.title = `${formatTime(secondsLeft)} · Focus Ring`;
     const activeTask = state.tasks.find((t) => t.id === state.activeTaskId);
-    els.activeTaskLabel.textContent = activeTask ? activeTask.title : "Без задачи";
+    els.activeTaskLabel.textContent = activeTask ? activeTask.title : "";
   }
 
   function renderModeSwitch() {
