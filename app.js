@@ -374,6 +374,12 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && els.settingsBackdrop.classList.contains("is-open")) {
       closeSettings();
+      return;
+    }
+    const typingInField = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
+    if (!typingInField && !els.settingsBackdrop.classList.contains("is-open") && e.key.toLowerCase() === "f") {
+      e.preventDefault();
+      toggleFullscreen();
     }
   });
 
